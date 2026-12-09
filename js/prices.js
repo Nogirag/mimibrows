@@ -1,4 +1,4 @@
-/* Reads service prices from a published Google Sheet.
+﻿/* Reads service prices from a published Google Sheet.
    No API key and no backend: the browser fetches the sheet's public CSV export. */
 window.MimiPrices = (function () {
   var cfg = window.MIMI || {};
@@ -8,21 +8,17 @@ window.MimiPrices = (function () {
 
   var DEFAULT_ALIASES = {
     category: ['category', 'категория', 'категории', 'группа', 'раздел', 'блок', 'направление'],
-    name: ['name', 'услуга', 'услуги', 'название', 'наименование', 'наименования', 'service', 'services', 'работа'],
-    price: ['price', 'цена', 'ценa', 'стоимость', 'прайс', 'price rub', 'руб', 'цена руб'],
-    price2: ['price2', 'цена 2', 'вторая цена', 'коррекц', 'с коррекцией', 'double', 'сложная', 'with', 'цена w'],
+    name: ['name', 'наименование услуги', 'название услуги', 'услуга', 'название', 'услуги', 'наименование', 'наименование услуги/товара', 'service', 'services', 'работа'],
+    price: ['price', 'цена', 'цена', 'стоимость', 'прайс', 'price rub', 'руб', 'цена руб'],
+    price2: ['price2', 'цена 2', 'вторая цена', 'коррекция', 'с коррекцией', 'double', 'сложная', 'with', 'цена w'],
     duration: ['duration', 'время', 'длительность', 'минуты', 'time', 'minutes']
   };
 
   var state = { alias: DEFAULT_ALIASES, refreshMs: (S.refreshHours || 24) * 3600000 };
 
-  /* ---------- helpers ---------- */
-
   function clean(text) {
     return String(text == null ? '' : text)
       .replace(/<[^>]*>/g, ' ')
-      // Google Docs marks bold/headings with *, _ and # inside the cell text.
-      // Only doubled underscores count: a single one is legal in sheet URLs and names.
       .replace(/\*{1,3}|_{2,3}|~{1,3}|`{1,3}|#+\s*/g, '')
       .replace(/[\u00A0\u2007\u202F]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -33,7 +29,6 @@ window.MimiPrices = (function () {
     if (value == null) return null;
     var s = String(value).replace(/[^\d.,-]/g, ' ').trim();
     if (!/[\d]/.test(s)) return null;
-    // "1 200,50" and "1,200.50" both handled: the last separator wins as decimal.
     var lastDot = s.lastIndexOf('.'), lastComma = s.lastIndexOf(',');
     if (lastComma > lastDot) s = s.replace(/\./g, '').replace(',', '.');
     else if (lastDot > lastComma) s = s.replace(/,/g, '');
@@ -49,7 +44,6 @@ window.MimiPrices = (function () {
     return n.toLocaleString('ru-RU', { maximumFractionDigits: n % 1 ? 2 : 0 }) + ' ' + RUB;
   }
 
-  /* A bare number in the duration column means minutes. */
   function minutes(value) {
     var text = clean(value);
     if (!text || /\D/.test(text)) return text;
@@ -91,8 +85,6 @@ window.MimiPrices = (function () {
   }
 
   function sheetUrl(url) {
-    // Accept an ordinary /edit link and turn it into a public CSV export link,
-    // keeping ?gid= so multi-tab sheets point at the right tab.
     var id = String(url).match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
     if (!id) return url;
     var gid = String(url).match(/[?&]gid=(\d+)/);
@@ -114,25 +106,16 @@ window.MimiPrices = (function () {
     catch (e) { /* private mode */ }
   }
 
-  /* ---------- column mapping ---------- */
-
-  /* Russian headers arrive in many shapes: "Наименования", "услуга (полная)", "минуты". */
-  function stem(word) { return word.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[ьыё]$/, '').replace(/й$/, '').replace(/\s+/g, ' ').trim(); }
-
+  function stem(word) { return word.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[ыи]$/, '').replace(/ов$/, '').replace(/\s+/g, ' ').trim(); }
   function label(text) { return stem(clean(text).toLowerCase().replace(/[*_~`#>+]+/g, ' ')); }
-
   function matches(cell, aliases) {
-    // Exact first, then prefix, then substring — a loose "contains" alone lets
-    // "оформление и услуги" steal the name column from the real header.
     var c = stem(cell);
     return aliases.some(function (a) { return cell === a || c === a || c === stem(a); })
       || aliases.some(function (a) { return a.length > 2 && (cell.indexOf(a) === 0 || c.indexOf(stem(a)) === 0); })
       || aliases.some(function (a) { return a.length > 3 && cell.indexOf(' ' + a) > -1; });
   }
-
-  /* Spare columns the owner keeps in the sheet ("запасной столбец", "пусто") are not notes. */
   function isScratch(cell) {
-    return /запасн|служеб|чернов|не использ|(^|\s)пуст|(^|\s)(temp|tmp|test|тест)(\s|$)/i.test(cell);
+    return /черновик|рабочий|заметк|не использ|(^|\s)(temp|tmp|test|тест)(\s|$)/i.test(cell);
   }
 
   function mapColumns(header, rows) {
@@ -147,7 +130,6 @@ window.MimiPrices = (function () {
       });
       if (idx > -1) { map[key] = idx; taken[idx] = true; }
     });
-    // A second price column, e.g. "с коррекцией".
     if (map.price !== undefined) {
       norm.forEach(function (cell, i) {
         if (i === map.price || taken[i]) return;
@@ -163,7 +145,6 @@ window.MimiPrices = (function () {
     return map;
   }
 
-  /* Row-number columns ("№", "1, 2, 3…") carry no price meaning. */
   function indexColumns(rows, start, labelled) {
     var named = {};
     if (labelled) Object.keys(labelled).forEach(function (i) { named[i] = true; });
@@ -183,7 +164,6 @@ window.MimiPrices = (function () {
   }
 
   function numericColumns(rows, index) {
-    // Columns that carry numbers in at least two data rows.
     var counts = {};
     rows.slice(index).forEach(function (cells) {
       cells.forEach(function (value, i) { var n = toNumber(value); if (n !== null && n >= 50) counts[i] = (counts[i] || 0) + 1; });
@@ -191,7 +171,6 @@ window.MimiPrices = (function () {
     return Object.keys(counts).filter(function (i) { return counts[i] >= 2; }).map(Number);
   }
 
-  /* A leftover numeric column next to the price is the secondary price. */
   function detectPrice2(rows, map, start) {
     if (map.price === undefined) return map;
     var skipped = indexColumns(rows, start, map.labelled);
@@ -203,15 +182,12 @@ window.MimiPrices = (function () {
     return map;
   }
 
-  /* A first row counts as a header only if its cells map to known columns. */
   function headerMap(rows) {
     if (!rows.length) return { map: {}, start: 0 };
     var map = mapColumns(rows[0], rows);
     if (map.name === undefined && map.price === undefined) return { map: {}, start: 0 };
     return { map: detectPrice2(rows, map, 1), start: 1 };
   }
-
-  /* ---------- rows -> model ---------- */
 
   function build(rows) {
     var head = headerMap(rows), map = head.map, start = head.start;
@@ -223,7 +199,6 @@ window.MimiPrices = (function () {
       if (!vals.some(Boolean)) return;
 
       if (map.name === undefined) {
-        // No header at all: a row with text but no numbers is treated as a section title.
         var filled = vals.filter(Boolean);
         if (filled.length === 1 && !toNumber(filled[0])) {
           groups.push({ title: filled[0], items: [] });
@@ -257,14 +232,12 @@ window.MimiPrices = (function () {
   }
 
   function normalizeFallback(list) {
-    return list.map(function (g) {
+    return (list || []).map(function (g) {
       return { title: clean(g.title || g.category || ''), items: (g.items || []).map(function (i) {
         return { name: clean(i.name || i.service), price: money(i.price), price2: money(i.price2 || ''), duration: clean(i.duration || i.time || ''), note: clean(i.note || '') };
       }) };
-    });
+    }).filter(function (g) { return g.items.length; });
   }
-
-  /* ---------- render ---------- */
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -302,16 +275,14 @@ window.MimiPrices = (function () {
       }).join('') + '</tbody></table></div>';
   }
 
-  /* ---------- sources ---------- */
-
   function resolveUrl() {
     var explicit = clean(S.csvUrl || '');
     if (explicit && !/PASTE|YOUR_/i.test(explicit)) return Promise.resolve(sheetUrl(explicit));
+    if (!S.configUrl) return Promise.resolve('');
     return fetch(S.configUrl, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (j && j.columns) {
-          // Config adds synonyms to the built-in ones, it never replaces them.
           state.alias = {};
           Object.keys(DEFAULT_ALIASES).forEach(function (key) {
             state.alias[key] = DEFAULT_ALIASES[key].concat((j.columns && j.columns[key]) || []);
@@ -324,7 +295,6 @@ window.MimiPrices = (function () {
   }
 
   function variants(url) {
-    // The two public readers of the same sheet: gviz export and File -> Export CSV.
     var one = url.replace(/\/gviz\/tq\?tqx=out:csv(&gid=\d+)?/, '/export?format=csv$1');
     var list = url.indexOf('/export?format=csv') > -1 ? [url] : [url];
     if (one !== url) list.push(one);
@@ -380,8 +350,7 @@ window.MimiPrices = (function () {
     return wrap;
   }
 
-  var EMPTY_NOTICE = '<div class="notice">Прайс лист в таблице пока пустой: строки услуг не найдены. ' +
-    'Как только в листе появятся услуги с ценой, таблица на этой странице соберётся сама.</div>';
+  var EMPTY_NOTICE = '<div class="notice">Прайс не найден в таблице: ссылка ведёт не на ту страницу. Проверьте, что в листе есть строки с услугами и ценами.</div>';
 
   function paint(res, mount) {
     if (!res.groups.length) { mount.innerHTML = EMPTY_NOTICE; meta(res.text, true); return; }
@@ -393,7 +362,6 @@ window.MimiPrices = (function () {
     return { groups: build(cached.rows), text: 'Цены обновлены ' + stamp(cached.at) + ' · источник: Google Таблица' };
   }
 
-  /* ?prices=refresh reads the sheet right now, ignoring the once-a-day window. */
   function forced() { return /[?&]prices=refresh/i.test(location.search); }
 
   function init(mountSelector) {
@@ -401,9 +369,6 @@ window.MimiPrices = (function () {
     if (!host) return;
     var mount = mountEl(host) || host;
     var cached = readCache();
-
-    // The stored snapshot is the page's content and it never expires on its own:
-    // the sheet is re-read once a day, so prices survive even a broken link to Google.
     if (cached) {
       paint(cachedModel(cached), mount);
     } else {
@@ -412,26 +377,23 @@ window.MimiPrices = (function () {
     }
     load(forced()).then(function (res) { paint(res, mount); }, function (error) {
       mount.innerHTML = '<div class="notice">Не удалось загрузить прайс: ' + esc(error && error.message || 'ошибка сети') +
-        '. Откройте страницу позже или проверьте ссылку на таблицу в <code>js/config.js</code>.</div>';
+        '. Откройте страницу услуг или напишите нам.</div>';
       meta('Прайс недоступен', true);
     });
   }
 
-  /* Google Таблица only — a promise of raw rows; a read with services replaces the cache. */
   function live() {
     return resolveUrl().then(function (url) {
       var chain = url
         ? fromSheet(url).catch(function () { return S.htmlUrl ? fromHtml(sheetUrl(S.htmlUrl)) : Promise.reject(new Error('csv failed')); })
         : (S.htmlUrl ? fromHtml(sheetUrl(S.htmlUrl)) : Promise.reject(new Error('sheet not configured')));
       return chain.then(function (rows) {
-        // A half-edited empty sheet must not wipe the prices visitors can already see.
         if (build(rows).length) writeCache(rows, url || S.htmlUrl);
         return rows;
       });
     });
   }
 
-  /* Sheet -> cache -> bundled fallback, as a promise of {groups, text}. */
   function load(force) {
     var cached = readCache();
     if (!force && cached && Date.now() - cached.at < state.refreshMs) {
@@ -440,14 +402,13 @@ window.MimiPrices = (function () {
     return live().then(function (rows) {
       return { groups: build(rows), text: 'Цены обновлены ' + stamp(Date.now()) + ' · источник: Google Таблица' };
     }).catch(function () {
-      if (cached) return { groups: build(cached.rows), text: 'Показываем сохранённую копию от ' + stamp(cached.at) + ' — таблица временно недоступна', warn: true };
+      if (cached) return { groups: build(cached.rows), text: 'Показан сохранённый прайс от ' + stamp(cached.at) + ' — таблица временно недоступна', warn: true };
       return fromFallback().then(function (snap) {
         return { groups: snap.groups, text: 'Цены из снимка' + (snap.at ? ' от ' + stamp(snap.at) : '') + ' — таблица пока не загрузилась', warn: true };
       });
     });
   }
 
-  /* Manual update: MimiPrices.refresh() re-reads the sheet and repaints the page. */
   function refresh(mountSelector) {
     var mount = document.querySelector(mountSelector || '#priceList');
     return load(true).then(function (res) { if (mount) paint(res, mount); return res; });

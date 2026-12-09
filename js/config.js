@@ -34,8 +34,7 @@ window.MIMI = (function () {
       htmlUrl: '',
       configUrl: base + 'config/prices.json',
       fallbackUrl: base + 'data/prices-fallback.json',
-      // Как часто перечитывать таблицу: сохранённые цены показываются всегда,
-      // Google запрашивается не чаще раза в сутки (или по ?prices=refresh).
+            // Цены берутся из Google Таблицы. Кэш хранится сутки; ?prices=refresh принудительно обновляет.
       refreshHours: 24
     },
 
