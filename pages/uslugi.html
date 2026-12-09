@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Услуги и цены — MiMi brows | Перманентный макияж, брови, ресницы</title>
+<meta name="description" content="Услуги и цены студии MiMi brows в Москве: брови, перманентный макияж губ/бровей/век, удаление старого перманентного макияжа, ресницы. Онлайн-запись через YClients.">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .services-hero { padding-bottom: 1.2rem; }
+  .services-tabs-wrap {
+    position: sticky;
+    top: 70px;
+    z-index: 40;
+    background: rgba(253, 251, 249, .94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .services-tabs {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: .85rem 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .services-tabs::-webkit-scrollbar { display: none; }
+  .svc-tab {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: .86rem;
+    font-weight: 500;
+    padding: .65rem 1.15rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .2s ease;
+    flex: 0 0 auto;
+  }
+  .svc-tab:hover { color: var(--ink); border-color: #d8c8b8; transform: translateY(-1px); }
+  .svc-tab.is-active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(169, 116, 79, .22);
+  }
+  .svc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .services-list { padding: 1.5rem 0 3rem; }
+  .svc-group { padding: 2.2rem 0 0; scroll-margin-top: 150px; }
+  .svc-group:first-child { padding-top: .8rem; }
+  .svc-group-head {
+    margin-bottom: 1.1rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .svc-group-head h2 { margin: 0 0 .25rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .svc-group-head p { margin: 0; color: var(--ink-soft); font-size: .96rem; max-width: 60ch; }
+
+  .svc-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .svc-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #efe7df;
+  }
+  .svc-item:last-child { border-bottom: 0; }
+  .svc-item-main { min-width: 0; flex: 1; }
+  .svc-item-name { margin: 0 0 .28rem; font-size: 1.02rem; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .svc-item-desc { margin: 0; font-size: .9rem; color: var(--ink-soft); line-height: 1.6; max-width: 60ch; }
+  .svc-item-meta { flex: 0 0 auto; text-align: right; padding-top: .1rem; }
+  .svc-price { display: inline-block; font-size: .98rem; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .services-note { margin-top: 1.8rem; font-size: .88rem; color: var(--ink-soft); line-height: 1.7; }
+  .services-source { margin-top: .7rem; font-size: .84rem; color: #8a7e78; }
+  .services-source a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; }
+
+  .services-cta {
+    margin-top: 2rem;
+    padding: 1.4rem 1.5rem;
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .services-cta p { margin: 0; color: var(--ink-soft); font-size: .95rem; max-width: 52ch; }
+
+  @media (max-width: 700px) {
+    .services-tabs { padding: .7rem 0; gap: .45rem; }
+    .svc-tab { padding: .6rem 1rem; font-size: .82rem; }
+    .svc-item { flex-direction: column; gap: .45rem; padding: 1rem 0; }
+    .svc-item-meta { text-align: left; padding-top: 0; }
+    .svc-group { scroll-margin-top: 145px; }
+    .services-cta { padding: 1.2rem 1.1rem; }
+  }
+  @media (max-width: 420px) {
+    .svc-group-head h2 { font-size: 1.45rem; }
+    .svc-item-name { font-size: .98rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .svc-tab { transition: none; } }
+</style>
+</head>
+<body>
+<script src="../js/config.js"></script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">MiMi<span> brows</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="../index.html">Главная</a>
+      <a href="uslugi.html" aria-current="page">Услуги</a>
+      <a href="raboty.html">Работы</a>
+      <a href="o-studii.html">О студии</a>
+      <a href="kontakty.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero services-hero">
+    <div class="wrap">
+      <p class="eyebrow">Услуги и цены</p>
+      <h1>Услуги студии MiMi brows</h1>
+      <p class="lead">Актуальные услуги и цены из нашей онлайн-записи. Выберите категорию — и перейдите к нужной услуге.</p>
+    </div>
+  </section>
+
+<!-- YCLIENTS_SERVICES_START -->
+  <div class="services-tabs-wrap" id="servicesTabsWrap">
+    <div class="wrap">
+      <nav class="services-tabs" id="servicesTabs" aria-label="Категории услуг">
+        <button type="button" class="svc-tab is-active" data-target="brovi">Брови</button>
+        <button type="button" class="svc-tab" data-target="permanent">Перманентный макияж</button>
+        <button type="button" class="svc-tab" data-target="udalenie">Удаление ПМ</button>
+        <button type="button" class="svc-tab" data-target="resnicy">Ресницы</button>
+      </nav>
+    </div>
+  </div>
+
+  <section class="services-list">
+    <div class="wrap-narrow">
+
+      <div class="svc-group" id="brovi" data-group="brovi">
+        <div class="svc-group-head">
+          <p class="eyebrow">Категория</p>
+          <h2>Брови</h2>
+          <p>Оформление, коррекция, окрашивание и долговременная укладка бровей.</p>
+        </div>
+        <ul class="svc-items">
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Удаление нежелательных волос</p></div><div class="svc-item-meta"><span class="svc-price">400 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Долговременная укладка бровей</p><p class="svc-item-desc">Долговременная укладка непослушных бровей с эффектом до 2–3 месяцев. Делает волоски более послушными и задаёт направление при помощи специальных составов.</p></div><div class="svc-item-meta"><span class="svc-price">3 500 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Обезболивание / скраб для бровей</p></div><div class="svc-item-meta"><span class="svc-price">200 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Коррекция бровей</p></div><div class="svc-item-meta"><span class="svc-price">1 500 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Коррекция + окрашивание бровей</p></div><div class="svc-item-meta"><span class="svc-price">2 200 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Окрашивание бровей — краска/хна</p></div><div class="svc-item-meta"><span class="svc-price">1 100 ₽</span></div></li>
+        </ul>
+      </div>
+
+      <div class="svc-group" id="permanent" data-group="permanent">
+        <div class="svc-group-head">
+          <p class="eyebrow">Категория</p>
+          <h2>Перманентный макияж</h2>
+          <p>Перманентный макияж бровей, губ и век, а также коррекция и рефреш.</p>
+        </div>
+        <ul class="svc-items">
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Перманентный макияж бровей</p></div><div class="svc-item-meta"><span class="svc-price">15 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Перманентный макияж губ</p></div><div class="svc-item-meta"><span class="svc-price">15 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Перманентный макияж век (стрелка с растушевкой)</p></div><div class="svc-item-meta"><span class="svc-price">15 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Перманентный макияж век (межресничка)</p></div><div class="svc-item-meta"><span class="svc-price">12 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Перекрытие старого ПМ (брови, губы, веки)</p></div><div class="svc-item-meta"><span class="svc-price">18 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Коррекция перманентного макияжа бровей</p></div><div class="svc-item-meta"><span class="svc-price">8 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Коррекция перманентного макияжа губ</p></div><div class="svc-item-meta"><span class="svc-price">8 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Коррекция перманентного макияжа век (межресничка)</p></div><div class="svc-item-meta"><span class="svc-price">6 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Рефреш перманентного макияжа бровей</p></div><div class="svc-item-meta"><span class="svc-price">12 000 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Рефреш перманентного макияжа губ</p></div><div class="svc-item-meta"><span class="svc-price">12 000 ₽</span></div></li>
+        </ul>
+      </div>
+
+      <div class="svc-group" id="udalenie" data-group="udalenie">
+        <div class="svc-group-head">
+          <p class="eyebrow">Категория</p>
+          <h2>Удаление старого перманентного макияжа</h2>
+          <p>Удаление или осветление нежелательного пигмента.</p>
+        </div>
+        <ul class="svc-items">
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Ремувер</p></div><div class="svc-item-meta"><span class="svc-price">4 500 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Удаление лазером</p></div><div class="svc-item-meta"><span class="svc-price">4 000 ₽</span></div></li>
+        </ul>
+      </div>
+
+      <div class="svc-group" id="resnicy" data-group="resnicy">
+        <div class="svc-group-head">
+          <p class="eyebrow">Категория</p>
+          <h2>Ресницы</h2>
+          <p>Ламинирование, окрашивание и уход за ресницами.</p>
+        </div>
+        <ul class="svc-items">
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Ламинирование ресниц</p><p class="svc-item-desc">Трёхэтапная процедура: красивый изгиб и цвет, дополнительный объём, питание ресниц кератином и полезными веществами.</p></div><div class="svc-item-meta"><span class="svc-price">3 800 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Снятие ресниц</p></div><div class="svc-item-meta"><span class="svc-price">500 ₽</span></div></li>
+          <li class="svc-item"><div class="svc-item-main"><p class="svc-item-name">Окрашивание ресниц — краска/хна</p></div><div class="svc-item-meta"><span class="svc-price">1 100 ₽</span></div></li>
+        </ul>
+      </div>
+
+      <p class="services-note">Стоимость указана по данным онлайн-записи. Точную стоимость и детали процедуры мастер подтвердит перед записью.</p>
+      <p class="services-source">Источник цен: <a href="https://n232011.yclients.ru/company/228821/personal/select-services?o=m-1" target="_blank" rel="noopener">онлайн-запись YClients</a>.</p>
+
+      <div class="services-cta">
+        <p>Для записи используйте онлайн-запись YClients — там отображаются актуальные услуги и свободное время.</p>
+        <a class="btn" href="https://n232011.yclients.ru/company/228821/personal/menu?o=m-1" target="_blank" rel="noopener">Открыть онлайн-запись</a>
+      </div>
+
+    </div>
+  </section>
+  <!-- YCLIENTS_SERVICES_END -->
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border:0;margin:0;padding:0">
+    © <span data-year>2026</span> MiMi brows · <a href="kontakty.html">контакты студии</a>
+  </div>
+  <div class="wrap page-seo">Услуги и цены MiMi brows в Москве: перманентный макияж бровей, губ и век, коррекция и рефреш перманента, удаление татуажа ремувером и лазером, ламинирование и окрашивание бровей и ресниц.</div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.svc-tab[data-target]'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.svc-group[data-group]'));
+    var wrap = document.getElementById('servicesTabsWrap');
+    var header = document.querySelector('.site-header');
+    if (!tabs.length || !groups.length) return;
+
+    function headerH() { return header ? header.offsetHeight : 70; }
+    function tabsH() { return wrap ? wrap.offsetHeight : 0; }
+    function offset() { return headerH() + tabsH() + 16; }
+
+    function setActive(id) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-target') === id;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function scrollToGroup(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var top = el.getBoundingClientRect().top + window.pageYOffset - offset();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', tab.classList.contains('is-active') ? 'true' : 'false');
+      tab.addEventListener('click', function () {
+        var id = tab.getAttribute('data-target');
+        setActive(id);
+        scrollToGroup(id);
+        try { tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
+      });
+    });
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var marker = window.pageYOffset + offset() + 40;
+        var current = groups[0].getAttribute('data-group');
+        for (var i = 0; i < groups.length; i++) {
+          var g = groups[i];
+          var top = g.offsetTop;
+          var bottom = top + g.offsetHeight;
+          if (marker >= top && marker < bottom) { current = g.getAttribute('data-group'); break; }
+        }
+        if ((window.innerHeight + window.pageYOffset) >= (document.body.offsetHeight - 60)) {
+          current = groups[groups.length - 1].getAttribute('data-group');
+        }
+        setActive(current);
+        var activeTab = null;
+        for (var k = 0; k < tabs.length; k++) { if (tabs[k].classList.contains('is-active')) { activeTab = tabs[k]; break; } }
+        if (activeTab) {
+          var nav = activeTab.parentNode;
+          var tabLeft = activeTab.offsetLeft;
+          var tabRight = tabLeft + activeTab.offsetWidth;
+          var navLeft = nav.scrollLeft;
+          var navRight = navLeft + nav.clientWidth;
+          if (tabLeft < navLeft || tabRight > navRight) {
+            try { activeTab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
+          }
+        }
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    function applyHash() {
+      var id = (location.hash || '').replace('#', '');
+      if (!id) return;
+      var exists = false;
+      for (var i = 0; i < groups.length; i++) { if (groups[i].getAttribute('data-group') === id) { exists = true; break; } }
+      if (exists) { setActive(id); setTimeout(function () { scrollToGroup(id); }, 60); }
+    }
+    window.addEventListener('hashchange', applyHash);
+    applyHash();
+    onScroll();
+  })();
+</script>
+<script type="text/javascript" src="https://w232011.yclients.ru/widgetJS" charset="UTF-8"></script>
+</body>
+</html>

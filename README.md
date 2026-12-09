@@ -7,7 +7,7 @@ Instagram на паузе, но подготовлена: когда вернё�
 
 ```
 index.html              главная: один экран без скролла
-pages/ceny.html         прайс (из таблицы)
+pages/uslugi.html         прайс (из таблицы)
 pages/raboty.html       работы (из data/gallery.json + кэш ленты)
 pages/o-studii.html     о студии, мастера, вопросы
 pages/kontakty.html     контакты и часы работы
