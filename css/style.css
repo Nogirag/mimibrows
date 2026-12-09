@@ -740,6 +740,18 @@ body.home {
   .home-footer { padding-block: .45rem; }
 }
 
+@media (max-height: 480px) {
+  .home-header { padding-block: .4rem; }
+  .home-logo img { height: 34px; }
+  .home-eyebrow { display: none; }
+  .home-hero h1 { font-size: clamp(1.35rem, 4.4vw, 2rem); margin-bottom: .55rem; }
+  .home-btn { padding: .62rem 1.1rem; font-size: .85rem; }
+  .home-footer { padding-block: .35rem; font-size: .7rem; }
+  .home-footer-nav { gap: .15rem .65rem; }
+  .home-socials a { width: 26px; height: 26px; }
+  .home-socials ion-icon { font-size: 13px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-hero { animation: none; }
   .home-btn, .home-socials a, .home-nav-cta { transition: none; }
