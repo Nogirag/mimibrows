@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись — MiMi brows</title>
+<meta name="description" content="Онлайн-запись в студию бровей MiMi brows: услуга, дата, удобное время и подтверждение в мессенджере.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<script src="../js/config.js"></script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">MiMi<span> brows</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="../index.html">Главная</a>
+      <a href="ceny.html">Цены</a>
+      <a href="raboty.html">Работы</a>
+      <a href="o-studii.html">О студии</a>
+      <a href="kontakty.html">Контакты</a>
+      <a class="btn btn-sm" href="zapis.html">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:1rem">
+    <div class="wrap-narrow">
+      <p class="eyebrow">онлайн-запись</p>
+      <h1>Записаться на визит</h1>
+      <p class="lead">Заполните форму — сообщение соберётся само, останется только отправить его в мессенджер. Подтверждаем в течение часа в рабочее время.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap-narrow">
+      <form data-messenger="whatsapp" data-messenger-prefix="Здравствуйте! Хочу записаться в MiMi brows.">
+        <div class="field">
+          <label for="name" data-label="Имя">Как вас зовут</label>
+          <input id="name" name="name" required autocomplete="name" placeholder="Мария">
+        </div>
+        <div class="field">
+          <label for="phone" data-label="Телефон">Телефон для связи</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="field">
+          <label for="service" data-label="Услуга">Услуга</label>
+          <select id="service" name="service">
+            <option value="">Загружаем список услуг…</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="date" data-label="Дата">Дата</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="time" data-label="Время">Время</label>
+            <select id="time" name="time">
+              <option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+              <option>18:00</option><option selected>19:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="comment" data-label="Комментарий">Комментарий</label>
+          <textarea id="comment" name="comment" placeholder="Хочу тонирование в холодный оттенок, впервые у вас"></textarea>
+        </div>
+        <button class="btn" type="submit">Отправить в WhatsApp</button>
+        <button class="btn btn-ghost" type="button" id="toTelegram">или в Telegram</button>
+      </form>
+
+      <div id="formResult" style="margin-top:1.4rem"></div>
+
+      <div class="notice" style="margin-top:2rem">
+        Отмена или перенос — минимум за 6 часов. Записи без подтверждения за сутки не держим.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border:0;margin:0;padding:0">
+    © <span data-year>2026</span> MiMi brows · <a href="ceny.html">цены</a> · <a href="kontakty.html">контакты</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/prices.js"></script>
+<script>
+(function () {
+  // The service list comes from the same sheet as the price table.
+  var select = document.getElementById('service');
+
+  MimiPrices.load().then(function (res) {
+    var names = [];
+    (res.groups || []).forEach(function (group) {
+      group.items.forEach(function (item) {
+        if (!item.name) return;
+        var label = (group.title ? group.title + ' — ' : '') + item.name;
+        if (names.indexOf(label) < 0) names.push(label);
+      });
+    });
+    select.innerHTML = names.length
+      ? names.map(function (n) { return '<option>' + n.replace(/</g, '&lt;') + '</option>'; }).join('')
+      : '<option value="">Уточните услугу при подтверждении</option>';
+  }).catch(function () {
+    select.innerHTML = '<option value="">Оформление и окрашивание</option><option>Ламинирование</option><option>Longfill</option><option>Коррекция</option>';
+  });
+
+  document.getElementById('toTelegram').addEventListener('click', function () {
+    var form = document.querySelector('form[data-messenger]');
+    form.setAttribute('data-messenger', 'telegram');
+    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    form.setAttribute('data-messenger', 'whatsapp');
+  });
+
+  var dateInput = document.getElementById('date');
+  var tomorrow = new Date(Date.now() + 864e5);
+  dateInput.min = tomorrow.toISOString().slice(0, 10);
+  dateInput.value = tomorrow.toISOString().slice(0, 10);
+})();
+</script>
+</body>
+</html>

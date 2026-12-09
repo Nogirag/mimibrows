@@ -1,0 +1,10 @@
+{
+  "sheet_csv_url": "https://docs.google.com/spreadsheets/d/1IeCulmyXqypPegA_JGJWTjh4QUdw-iMUjDdI_6wAMSk/gviz/tq?tqx=out:csv",
+  "columns": {
+    "category": ["category", "категория", "категории", "группа", "раздел", "блок", "направление"],
+    "name": ["name", "услуга", "услуги", "название", "наименование", "наименования", "service", "services", "работа"],
+    "price": ["price", "цена", "стоимость", "прайс", "price rub", "руб", "цена руб"],
+    "price2": ["price2", "цена 2", "вторая цена", "коррекц", "с коррекцией", "double", "сложная", "прайс 2", "with"],
+    "duration": ["duration", "время", "длительность", "мин", "минуты", "time", "minutes"]
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цены на услуги — MiMi brows</title>
+<meta name="description" content="Актуальный прайс студии бровей MiMi brows: оформление, окрашивание, ламинирование, longfill. Цены подгружаются из таблицы и обновляются автоматически.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<script src="../js/config.js"></script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">MiMi<span> brows</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="../index.html">Главная</a>
+      <a href="ceny.html">Цены</a>
+      <a href="raboty.html">Работы</a>
+      <a href="o-studii.html">О студии</a>
+      <a href="kontakty.html">Контакты</a>
+      <a class="btn btn-sm" href="zapis.html">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:1rem">
+    <div class="wrap">
+      <p class="eyebrow">прайс-лист</p>
+      <h1>Цены на услуги</h1>
+      <p class="lead">Таблица ниже читается напрямую из прайс-листа студии, поэтому стоимость всегда актуальна. Если меняли цену в таблице — на сайте она появится при ближайшем открытии страницы.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:1.5rem">
+    <div class="wrap-narrow">
+      <div class="price-meta" id="priceMeta"></div>
+      <div id="priceList"></div>
+      <div class="notice" style="margin-top:2rem">
+        Цены указаны за один визит и включают расходные материалы. Комбинированные услуги
+        (окрашивание + уход) считаются по сумме позиций — назовём итог при записи.
+      </div>
+      <p><a class="btn" href="zapis.html">Записаться на услугу</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border:0;margin:0;padding:0">
+    © <span data-year>2026</span> MiMi brows · <a href="kontakty.html">контакты студии</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/prices.js"></script>
+<script>
+  MimiPrices.init('#priceList');
+</script>
+</body>
+</html>

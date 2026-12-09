@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiMi brows — студия архитектуры бровей</title>
+<meta name="description" content="Студия бровей MiMi brows: оформление и окрашивание бровей, ламинирование, longfill, коррекция. Актуальные цены и запись онлайн.">
+<meta property="og:title" content="MiMi brows — студия архитектуры бровей">
+<meta property="og:description" content="Оформление, окрашивание и уход за бровями. Актуальные цены и онлайн-запись.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script src="js/config.js"></script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">MiMi<span> brows</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="pages/ceny.html">Цены</a>
+      <a href="pages/raboty.html">Работы</a>
+      <a href="pages/o-studii.html">О студии</a>
+      <a href="pages/kontakty.html">Контакты</a>
+      <a class="btn btn-sm" href="pages/zapis.html">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">архитектура и уход за бровями</p>
+        <h1>Брови, которые<br>подходят именно вам</h1>
+        <p class="lead">Волосок к волоску — без резких границ и «нарисованного» эффекта. Подбираем форму по чертам лица, работаем на проверенных красителях и показываем результат до того, как вы встанете с кушетки.</p>
+        <div class="hero-actions">
+          <a class="btn" href="pages/zapis.html">Записаться онлайн</a>
+          <a class="btn btn-ghost" href="pages/ceny.html">Актуальные цены</a>
+        </div>
+      </div>
+      <div class="hero-panel"><p>форма · цвет · характер</p></div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">что мы делаем</p>
+        <h2>Услуги студии</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card"><span class="card-num">01</span><h3>Архитектура и окрашивание</h3><p>Моделирование формы, краска или хна, уход. 60 минут, держится до 4–5 недель.</p></article>
+        <article class="card"><span class="card-num">02</span><h3>Ламинирование</h3><p>Питательный состав укладывает волоски, убирает пушок и даёт объём без ежедневной укладки.</p></article>
+        <article class="card"><span class="card-num">03</span><h3>Longfill</h3><p>Мягкий состав для светлых и средних оттенков, стойкий результат и плавный переход цвета.</p></article>
+        <article class="card"><span class="card-num">04</span><h3>Коррекция</h3><p>Обновление формы и цвета между визитами — быстрее и дешевле первичной процедуры.</p></article>
+        <article class="card"><span class="card-num">05</span><h3>Уход и отращивание</h3><p>Схема средств и домашние рекомендации, если нужно восстановить волоски после татуажа.</p></article>
+        <article class="card"><span class="card-num">06</span><h3>Детское оформление</h3><p>Аккуратно и коротко — для подростков, если форма требует ухода с первого раза.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">как проходит визит</p>
+        <h2>Пять шагов, полтора часа</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-time">10 мин</div><div><h3>Знакомство и запрос</h3><p>Обсуждаем образ, привычную укладку, окрашивания и кожу. Смотрим фото, которые вам нравятся.</p></div></div>
+        <div class="step"><div class="step-time">10 мин</div><div><h3>Разметка формы</h3><p>Строим схему по точкам лица и показываем её в зеркале — до того, как берём пинцет.</p></div></div>
+        <div class="step"><div class="step-time">5 мин</div><div><h3>Согласование</h3><p>Меняем изгиб или ширину, пока форма не устроит вас полностью. Правка на этом этапе бесплатна.</p></div></div>
+        <div class="step"><div class="step-time">40 мин</div><div><h3>Окрашивание и уход</h3><p>Состав, оттенок, время выдержки — по типу волосков. Параллельно ухаживаем за кожей.</p></div></div>
+        <div class="step"><div class="step-time">5 мин</div><div><h3>Финал и рекомендации</h3><p>Показываем результат, оставляем схему ухода и дату следующего визита.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">последние работы</p>
+        <h2>Наши работы</h2>
+        <p class="lead" id="feedMeta">Загружаем фото…</p>
+      </div>
+      <div id="feedGrid"></div>
+      <p style="margin-top:1.6rem"><a class="btn btn-ghost" id="igLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Открыть профиль в Instagram</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid-2" style="align-items:center">
+      <div>
+        <p class="eyebrow">запись</p>
+        <h2>Свободные окна — на сегодня и неделю вперёд</h2>
+        <p class="lead">Заполните две строки, и мы подтвердим визит в мессенджере. Предоплата не нужна, отмена — за 6 часов.</p>
+      </div>
+      <p><a class="btn" href="pages/zapis.html">Выбрать время</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="index.html">MiMi<span> brows</span></a>
+      <p data-bind="tagline">Студия архитектуры бровей</p>
+      <p><span data-bind="address">адрес</span><br><span data-bind="metro"></span></p>
+    </div>
+    <div>
+      <h3>Разделы</h3>
+      <ul class="footer-links">
+        <li><a href="pages/ceny.html">Цены</a></li>
+        <li><a href="pages/raboty.html">Работы</a></li>
+        <li><a href="pages/o-studii.html">О студии</a></li>
+        <li><a href="pages/kontakty.html">Контакты</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Связаться</h3>
+      <ul class="footer-links">
+        <li><a data-href data-bind="phoneHref" href="tel:+79000000000"><span data-bind="phoneDisplay"></span></a></li>
+        <li><a data-href data-bind="whatsappHref" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a data-href data-bind="telegramHref" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a data-href data-bind="email" href="mailto:hello@mimibrows.ru">Почта</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">© <span data-year>2026</span> MiMi brows. Цены обновляются автоматически из прайс-листа студии.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/prices.js"></script>
+<script src="js/feed.js"></script>
+<script>
+  MimiFeed.init('#feedGrid', '#feedMeta');
+</script>
+</body>
+</html>

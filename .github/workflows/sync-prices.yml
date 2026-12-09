@@ -1,0 +1,42 @@
+name: Sync price snapshot
+
+# Обновляет data/prices-fallback.json — снимок прайса, который лежит в файлах сайта.
+# Нужен на случай, когда у посетителя таблица ещё не прочитана, а Google не отвечает.
+
+on:
+  schedule:
+    - cron: '5 */6 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config/prices.json'
+      - 'js/config.js'
+      - 'scripts/sync_prices.py'
+
+permissions:
+  contents: write
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pull the price sheet
+        run: python scripts/sync_prices.py
+
+      - name: Publish the snapshot
+        run: |
+          git config user.name  "prices-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/prices-fallback.json
+          if git diff --cached --quiet; then
+            echo "Прайс не изменился"
+          else
+            git commit -m "prices: обновить снимок прайса"
+            git push
+          fi

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — MiMi brows</title>
+<meta name="description" content="Адрес, телефон, мессенджеры и часы работы студии бровей MiMi brows.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<script src="../js/config.js"></script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">MiMi<span> brows</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="../index.html">Главная</a>
+      <a href="ceny.html">Цены</a>
+      <a href="raboty.html">Работы</a>
+      <a href="o-studii.html">О студии</a>
+      <a href="kontakty.html">Контакты</a>
+      <a class="btn btn-sm" href="zapis.html">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:1rem">
+    <div class="wrap-narrow">
+      <p class="eyebrow">контакты</p>
+      <h1>Как нас найти</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap-narrow">
+      <ul class="info-list">
+        <li><span class="k">Адрес</span><span data-bind="address">улица, дом, студия</span></li>
+        <li><span class="k">Ориентир</span><span data-bind="metro"></span></li>
+        <li><span class="k">Телефон</span><span><a data-href data-bind="phoneHref" href="tel:+79000000000"><span data-bind="phoneDisplay"></span></a></span></li>
+        <li><span class="k">Почта</span><span><a data-href data-bind="email" href="mailto:hello@mimibrows.ru"></a></span></li>
+        <li><span class="k">Часы работы</span><span id="hours"></span></li>
+      </ul>
+
+      <div class="chips" style="margin:2rem 0">
+        <a class="chip" data-href data-bind="whatsappHref" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <a class="chip" data-href data-bind="telegramHref" target="_blank" rel="noopener" href="#">Telegram</a>
+        <a class="chip" id="igChip" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a class="chip" data-href data-bind="mapsHref" target="_blank" rel="noopener" href="#">Карта / маршрут</a>
+      </div>
+
+      <div class="notice">
+        Напишите в мессенджер, если не дозвонились: во время визита телефон не слушаем, отвечаем в течение часа.
+      </div>
+
+      <p style="margin-top:2rem"><a class="btn" href="zapis.html">Записаться онлайн</a></p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap-narrow">
+      <div class="section-head"><p class="eyebrow">как добраться</p><h2>Парковка и вход</h2></div>
+      <p class="lead">Замените этот текст на свой маршрут: подъезд, этаж, домофон, где оставить машину. Блок удобен тем, кто едет первый раз.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border:0;margin:0;padding:0">
+    © <span data-year>2026</span> MiMi brows · <a href="ceny.html">цены</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/feed.js"></script>
+<script>
+  var hours = (window.MIMI.hours || []);
+  document.getElementById('hours').innerHTML = hours.map(function (row) {
+    return row[0] + ' — ' + row[1];
+  }).join('<br>');
+  var chip = document.getElementById('igChip');
+  if (chip && window.MIMI.instagram) chip.href = 'https://www.instagram.com/' + window.MIMI.instagram + '/';
+  // Point Instagram links at the locally cached feed when the sync script has run.
+  fetch(window.MIMI.feed.url + '?_=' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) return;
+    return r.json().then(function (d) {
+      if (d && d.account) {
+        chip.href = 'https://www.instagram.com/' + d.account + '/';
+        var ig = document.getElementById('igLink');
+        if (ig) ig.href = chip.href;
+      }
+    });
+  }).catch(function () {});
+</script>
+</body>
+</html>

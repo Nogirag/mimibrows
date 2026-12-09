@@ -1,0 +1,45 @@
+name: Sync Instagram feed
+
+# Runs where Instagram is reachable, commits the local cache, so the site itself
+# never needs to call instagram.com from the visitor's browser.
+
+on:
+  # Задачу с Instagram отложили, поэтому расписание выключено: без секретов IG_*
+  # прогон падал бы каждую ночь. Вернуть строки ниже, когда лента понадобится.
+  # schedule:
+  #   - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pull the feed
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_SOURCE: ${{ secrets.IG_TOKEN_SOURCE }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          FEED_ITEMS: '12'
+        run: python scripts/sync_instagram.py
+
+      - name: Publish the cache
+        run: |
+          git config user.name  "feed-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data/feed
+          if git diff --cached --quiet; then
+            echo "Лента не изменилась"
+          else
+            git commit -m "feed: обновить ленту Instagram"
+            git push
+          fi

@@ -1,0 +1,29 @@
+{
+  "note": "Список фото из assets/img/gallery/. Файл можно не трогать, если имена совпадают с primer-*.",
+  "items": [
+    {
+      "file": "primer-1.jpg",
+      "caption": "Архитектура и окрашивание, оттенок «какао»"
+    },
+    {
+      "file": "primer-2.jpg",
+      "caption": "Ламинирование: холодный блик"
+    },
+    {
+      "file": "primer-3.jpg",
+      "caption": "Longfill на светлых волосках"
+    },
+    {
+      "file": "primer-4.jpg",
+      "caption": "Коррекция через 3 недели"
+    },
+    {
+      "file": "primer-5.jpg",
+      "caption": "Тонирование пастелью"
+    },
+    {
+      "file": "primer-6.jpg",
+      "caption": "Отращивание: до и через 2 месяца"
+    }
+  ]
+}

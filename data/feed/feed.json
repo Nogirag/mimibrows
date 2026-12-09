@@ -1,0 +1,7 @@
+{
+  "synced_at": null,
+  "account": "",
+  "count": 0,
+  "items": [],
+  "note": "Заполняется скриптом scripts/sync_instagram.py. Пока задача по Instagram на паузе — файл пуст, галерея берёт фото из data/gallery.json."
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Работы и лента — MiMi brows</title>
+<meta name="description" content="Публикации студии MiMi brows: свежие работы, оттенки и детали. Лента обновляется из Instagram без VPN.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<script src="../js/config.js"></script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">MiMi<span> brows</span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false">&#9776;</button>
+    <nav class="nav">
+      <a href="../index.html">Главная</a>
+      <a href="ceny.html">Цены</a>
+      <a href="raboty.html">Работы</a>
+      <a href="o-studii.html">О студии</a>
+      <a href="kontakty.html">Контакты</a>
+      <a class="btn btn-sm" href="zapis.html">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:1rem">
+    <div class="wrap">
+      <p class="eyebrow">портфолио</p>
+      <h1>Наши работы</h1>
+      <p class="lead" id="feedMeta">Загружаем публикации…</p>
+    </div>
+  </section>
+
+  <section style="padding-top:1.5rem">
+    <div class="wrap">
+      <div id="feedGrid"></div>
+      <p style="margin-top:2rem">
+        <a class="btn btn-ghost" id="igLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Открыть профиль в Instagram</a>
+        <a class="btn" href="zapis.html">Хочу так же</a>
+      </p>
+      <div class="notice" style="margin-top:2rem">
+        Фото лежат в папке <code>assets/img/gallery/</code>, а список с подписями —
+        в <code>data/gallery.json</code>. Когда подключим ленту Instagram, её публикации
+        добавятся к этим же файлам автоматически.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom" style="border:0;margin:0;padding:0">
+    © <span data-year>2026</span> MiMi brows · <a href="kontakty.html">контакты студии</a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/feed.js"></script>
+<script>
+  MimiFeed.init('#feedGrid', '#feedMeta');
+</script>
+</body>
+</html>
