@@ -26,6 +26,8 @@ window.MIMI = (function () {
     ],
     bookingHref: base + 'pages/zapis.html',
 
+    metrikaId: 55917889,
+
     sheets: {
       // Public CSV export of the studio price sheet (gviz reader, with /export fallback).
       csvUrl: 'https://docs.google.com/spreadsheets/d/1IeCulmyXqypPegA_JGJWTjh4QUdw-iMUjDdI_6wAMSk/gviz/tq?tqx=out:csv',

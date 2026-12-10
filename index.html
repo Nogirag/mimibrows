@@ -43,10 +43,12 @@
   <main class="home-main">
     <section class="home-hero">
       <h1 class="sr-only">Студия бровей и ламинирования ресниц MiMi brows в Москве</h1>
+      <div class="home-hero-lockup">
       <p class="home-eyebrow">студия архитектуры бровей · <span data-bind="city">Москва</span></p>
-      <div class="home-actions">
-        <a class="home-btn home-btn-primary" href="pages/raboty.html">Работы</a>
-        <a class="home-btn home-btn-ghost" href="https://n232011.yclients.ru/company/228821/personal/menu?o=m-1" target="_blank" rel="noopener">Онлайн-запись</a>
+        <div class="home-actions">
+          <a class="home-btn home-btn-primary" href="pages/raboty.html">Работы</a>
+          <a class="home-btn home-btn-ghost" href="tel:+79036791406" aria-label="Позвонить" title="Позвонить"><ion-icon name="call-outline" aria-hidden="true"></ion-icon><span class="home-btn-label">Позвонить</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -62,9 +64,10 @@
       </nav>
 
       <div class="home-socials" aria-label="Связаться со студией">
-        <a data-href data-bind="telegramHref" href="https://t.me/mimibrows" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+
+<!--        <a data-href data-bind="telegramHref" href="https://t.me/mimibrows" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
           <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
-        </a>
+        </a>-->
         <a data-href data-bind="whatsappHref" href="https://wa.me/79000000000" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
           <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
         </a>
@@ -74,12 +77,13 @@
         <a data-href data-bind="phoneHref" href="tel:+79000000000" aria-label="Позвонить" title="Позвонить">
           <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
         </a>
-        <a href="mailto:hello@mimibrows.ru" aria-label="Написать на почту" title="Написать на почту">
+
+<!--        <a href="mailto:hello@mimibrows.ru" aria-label="Написать на почту" title="Написать на почту">
           <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-        </a>
+        </a>-->
       </div>
 
-      <p class="home-footer-note">© <span data-year>2026</span> MiMi brows · Не является публичной офертой</p>
+      <p class="home-footer-note">© <span data-year>2026</span> MiMi brows · <a href="pages/privacy.html">Конфиденциальность</a> · <a href="pages/usloviya.html">Условия</a> · <a href="pages/oferta.html">Оферта</a></p>
     </div>
 
     <!-- SEO: ключевые слова для поиска. Дополняйте или меняйте список ниже. -->
@@ -106,6 +110,7 @@
     }
   })();
 </script>
-<script type="text/javascript" src="https://w232011.yclients.ru/widgetJS" charset="UTF-8"></script>
+<script type="text/plain" data-consent="analytics" data-src="https://w232011.yclients.ru/widgetJS" data-charset="UTF-8"></script>
+  <script src="js/consent.js"></script>
 </body>
 </html>

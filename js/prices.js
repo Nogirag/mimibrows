@@ -91,7 +91,13 @@ window.MimiPrices = (function () {
     return 'https://docs.google.com/spreadsheets/d/' + id[1] + '/gviz/tq?tqx=out:csv' + (gid ? '&gid=' + gid[1] : '');
   }
 
+  function canStore() {
+    try { return !!(window.MimiConsent && window.MimiConsent.hasAnalyticsConsent()); }
+    catch (e) { return false; }
+  }
+
   function readCache() {
+    if (!canStore()) return null;
     try {
       var raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return null;
@@ -102,6 +108,7 @@ window.MimiPrices = (function () {
   }
 
   function writeCache(rows, source) {
+    if (!canStore()) return;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), source: source, rows: rows })); }
     catch (e) { /* private mode */ }
   }
