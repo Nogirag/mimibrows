@@ -14,22 +14,6 @@
     return getChoice() === 'granted';
   }
 
-  function loadConsentScripts() {
-    if (!hasAnalyticsConsent()) return;
-    var nodes = document.querySelectorAll('script[type="text/plain"][data-consent="analytics"][data-src]');
-    for (var i = 0; i < nodes.length; i++) {
-      var node = nodes[i];
-      if (node.getAttribute('data-loaded') === '1') continue;
-      var s = document.createElement('script');
-      s.src = node.getAttribute('data-src');
-      s.async = true;
-      var charset = node.getAttribute('data-charset');
-      if (charset) s.charset = charset;
-      node.parentNode.insertBefore(s, node.nextSibling);
-      node.setAttribute('data-loaded', '1');
-    }
-  }
-
   function loadMetrika() {
     if (metrikaLoaded || !metrikaId || !hasAnalyticsConsent()) return;
     if (window.ym && window.__mimiMetrikaInited) { metrikaLoaded = true; return; }
@@ -67,11 +51,11 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Согласие на обработку данных');
-    banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:0 auto;background:#1f1a17;color:#fff;padding:16px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;';
+    banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:760px;margin:0 auto;background:#1f1a17;color:#fff;padding:16px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;';
     banner.innerHTML = ''
       + '<div style="flex:1 1 320px;min-width:240px;">'
       +   '<strong style="display:block;margin-bottom:6px;font-size:15px;">Cookies и статистика</strong>'
-      +   '<span>Мы используем cookies и сервис Яндекс Метрика для обезличенной статистики и улучшения работы сайта. Вы можете принять или отклонить сбор статистики. '
+      +   '<span>Онлайн-запись YClients работает всегда и от выбора ниже не зависит. Яндекс Метрика используется только для обезличенной статистики и улучшения сайта — её сбор можно отключить. '
       +   '<a href="' + (cfg.base || '') + 'pages/privacy.html" style="color:#f0d7c3;text-decoration:underline;">Подробнее</a></span>'
       + '</div>'
       + '<div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">'
@@ -102,7 +86,6 @@
 
   function onGranted() {
     loadMetrika();
-    loadConsentScripts();
   }
 
   if (hasAnalyticsConsent()) {
