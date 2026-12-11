@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Услуги и цены — MiMi brows | Перманентный макияж, брови, ресницы</title>
-<meta name="description" content="Услуги и цены студии MiMi brows в Москве: брови, перманентный макияж губ/бровей/век, удаление старого перманентного макияжа, ресницы. Онлайн-запись через YClients.">
+<meta name="description" content="Услуги и цены студии MiMi brows в Москве: брови, перманентный макияж, удаление старого ПМ и ламинирование ресниц. Актуальный прайс и запись через YClients.">
 <link rel="stylesheet" href="../css/style.css">
 <style>
   .services-hero { padding-bottom: 1.2rem; }
@@ -135,8 +135,8 @@
   <section class="hero services-hero">
     <div class="wrap">
       <p class="eyebrow">Услуги и цены</p>
-      <h1>Услуги студии MiMi brows</h1>
-      <p class="lead">Актуальные услуги и цены из нашей онлайн-записи. Выберите категорию — и перейдите к нужной услуге.</p>
+      <h1>Услуги и цены студии MiMi brows в Москве</h1>
+      <p class="lead">Актуальные услуги и цены студии MiMi brows в Москве: коррекция и окрашивание бровей, долговременная укладка, перманентный макияж бровей, губ и век, удаление старого ПМ и ламинирование ресниц. Выберите категорию — и перейдите к нужной услуге.</p>
     </div>
   </section>
 
@@ -216,7 +216,7 @@
       <p class="services-source">Источник цен: <a href="https://n232011.yclients.ru/company/228821/personal/select-services?o=m-1" target="_blank" rel="noopener">онлайн-запись YClients</a>.</p>
 
       <div class="services-cta">
-        <p>Для записи используйте онлайн-запись YClients — там отображаются актуальные услуги и свободное время.</p>
+        <p>Для записи используйте онлайн-запись YClients — там отображаются актуальные услуги и свободное время. Примеры работ смотрите в разделе <a href="raboty.html">«Работы»</a>, а о подходе студии — на странице <a href="o-studii.html">«О студии»</a>.</p>
         <a class="btn" href="https://n232011.yclients.ru/company/228821/personal/menu?o=m-1" target="_blank" rel="noopener">Открыть онлайн-запись</a>
       </div>
 
@@ -230,11 +230,10 @@
   <div class="wrap footer-bottom" style="border:0;margin:0;padding:0">
     © <span data-year>2026</span> MiMi brows · <a href="privacy.html">Конфиденциальность</a> · <a href="usloviya.html">Условия</a> · <a href="oferta.html">Оферта</a>
   </div>
-  <div class="wrap page-seo">Услуги и цены MiMi brows в Москве: перманентный макияж бровей, губ и век, коррекция и рефреш перманента, удаление татуажа ремувером и лазером, ламинирование и окрашивание бровей и ресниц.</div>
+  <div class="wrap page-seo">Популярные запросы: сколько стоит коррекция бровей · цена окрашивания бровей краской · долговременная укладка бровей цена · перманентный макияж бровей цена · коррекция и рефреш перманентного макияжа · удаление татуажа лазером · ламинирование ресниц цена в Москве</div>
 </footer>
 
 <script src="../js/main.js"></script>
-<script src="../js/prices.js"></script>
 <script>
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.svc-tab[data-target]'));
@@ -320,70 +319,6 @@
     applyHash();
     onScroll();
 
-    // ---- Price sync from Google Sheet by service name ----
-    function normName(s) {
-      return String(s || '')
-        .toLowerCase()
-        .replace(/ё/g, 'е')
-        .replace(/[^a-zа-я0-9]+/g, ' ')
-        .trim();
-    }
-
-    function applyPricesFromSheet() {
-      if (!window.MimiPrices || !window.MimiPrices.load) return;
-
-      function hasConsent() {
-        try { return !!(window.MimiConsent && window.MimiConsent.hasAnalyticsConsent()); } catch (e) { return false; }
-      }
-
-      function run() {
-        window.MimiPrices.load().then(function (res) {
-          var groups = (res && res.groups) || [];
-          var map = {};
-          var total = 0;
-
-          groups.forEach(function (g) {
-            (g.items || []).forEach(function (item) {
-              var key = norm(item.name);
-              if (!key || !item.price) return;
-              map[key] = item.price;
-              total += 1;
-            });
-          });
-
-          var nodes = document.querySelectorAll('[data-price-for]');
-          var updated = 0;
-          nodes.forEach(function (node) {
-            var key = norm(node.getAttribute('data-price-for'));
-            var price = map[key];
-            if (!price) return;
-            node.textContent = price;
-            updated += 1;
-          });
-
-          if (updated > 0) {
-            var note = (res && res.text) ? String(res.text) : 'Цены синхронизированы из Google Таблицы.';
-            meta(true, updated, note + ' (совпадений по названию: ' + updated + ' из ' + nodes.length + ', в таблице: ' + total + ')');
-          } else {
-            meta(false, 0, 'Не найдено совпадений по названию услуги. Проверьте, что названия в Google Таблице совпадают с названиями на странице.', true);
-          }
-        }).catch(function (err) {
-          console.warn('MimiPrices name-match sync error:', err);
-          meta(false, 0, 'Синхронизация цен по названию услуги временно недоступна (проверьте доступ к Google Таблице).', true);
-        });
-      }
-
-      if (hasConsent()) {
-        run();
-      } else {
-        meta(false, 0, 'Показаны цены, указанные на странице. Автосинхронизация из Google Таблицы включится после согласия на cookies/статистику.', true);
-        window.addEventListener('mimi:consent', function (e) {
-          if (e && e.detail && e.detail.analytics) run();
-        });
-      }
-    }
-
-    applyPricesFromSheet();
   })();
 </script>
 <script type="text/plain" data-consent="analytics" data-src="https://w232011.yclients.ru/widgetJS" data-charset="UTF-8"></script>

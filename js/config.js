@@ -15,7 +15,7 @@ window.MIMI = (function () {
     metro: 'м. Сретенский бульвар - 5 минут пешком',
     phoneDisplay: '+7 (903) 679-14-06',
     phoneHref: 'tel:+79036791406',
-    whatsappHref: 'https://wa.me/+79036791406',
+    whatsappHref: 'https://wa.me/79036791406',
     telegramHref: 'https://t.me/mimibrows',
     email: 'hello@mimibrows.ru',
     instagram: 'mimibrows',

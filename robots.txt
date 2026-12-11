@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /scripts/
+Disallow: /.github/
+Disallow: /README.md
+Disallow: /SEO.md
+
+Sitemap: https://nogirag.github.io/mimibrows/sitemap.xml
