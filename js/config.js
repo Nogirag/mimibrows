@@ -19,6 +19,7 @@ window.MIMI = (function () {
     telegramHref: 'https://t.me/mimibrows',
     email: 'hello@mimibrows.ru',
     instagram: 'mimibrows',
+    instagramHref: 'https://www.instagram.com/mimibrows/',
     mapsHref: 'https://yandex.ru/maps/',
     hours: [
       ['Пн - Сб', '10:00 - 21:00'],
