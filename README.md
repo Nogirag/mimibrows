@@ -20,7 +20,7 @@ css/style.css           стили
 js/config.js            все настройки (контакты, галерея, лента, Метрика)
 js/main.js              меню, подстановка данных, форма мессенджера
 js/consent.js           баннер cookies и Метрика (виджет YClients грузится всегда)
-js/prices.js            старый парсер Google Sheets (на страницах не подключён)
+js/unused_prices.js     (unused) ?????? ?????? Google Sheets, ?? ????????? ?? ?????????
 js/feed.js              сетка работ: ручная галерея + кэш Instagram
 assets/img/logo.png     прозрачный PNG-логотип для тёмной шапки
 assets/img/hero-bg.jpg  фон главного экрана (размывается на странице)
@@ -28,7 +28,7 @@ assets/img/gallery/     фото работ
 data/gallery.json       список этих фото и подписи к ним
 data/yclients-services.json  снимок услуг YClients
 data/feed/              feed.json + media/ (заполняется скриптом, пока пусто)
-data/prices-example.csv пример устройства старого прайс-листа
+data/unused_prices-example.csv (unused) ?????? ??????? ?????-?????
 scripts/sync_yclients.py     парсит YClients и обновляет uslugi.html
 scripts/                остальные python-скрипты синхронизации
 sitemap.xml, robots.txt техническое SEO
@@ -62,11 +62,11 @@ Workflow `.github/workflows/sync-yclients.yml` раз в сутки запуск
 
 ### Старый механизм Google Таблицы
 
-`js/prices.js`, `scripts/sync_prices.py` и workflow `sync-prices.yml` остались
-как резерв: они читают публичный CSV и обновляют `data/prices-fallback.json`.
-На страницах сайта этот парсер больше не подключается — цены берутся из YClients.
-Если понадобится вернуть таблицу, снова подключите `js/prices.js` и разметьте
-цены атрибутом `data-price-for`.
+`js/unused_prices.js`, `scripts/unused_sync_prices.py`, `config/unused_prices.json`,
+`data/unused_prices-*.{csv,json}` ? workflow `.github/workflows/sync-prices.yml.unused`
+???????? ??? unused (?????? ???? Google Sheets, ?? ????? ?? ????????????).
+???? ??????????? ??????? ???????, ??????? ??????? ????? ?????? ? ????? ??????????
+??????/???????? `data-price-for`.
 
 ## 2. Фото работ: статичная галерея (задача Instagram на паузе)
 
@@ -162,8 +162,8 @@ NS-серверы, резолвящиеся без замеданий. Нуже�
 - **Shared-хостинг** (reg.ru, Beget, Hostland): залить содержимое папки в `public_html`.
 - `.github/workflows/sync-yclients.yml` раз в сутки обновляет услуги и цены
   в `pages/uslugi.html` из YClients.
-- `.github/workflows/sync-prices.yml` — резервный снимок Google Таблицы
-  (`data/prices-fallback.json`), на страницах сейчас не используется.
+- `.github/workflows/unused_sync-prices.yml (unused)` — резервный снимок Google Таблицы
+  (`data/unused_prices-fallback.json (unused)`), на страницах сейчас не используется.
 - `.github/workflows/sync-feed.yml` (лента Instagram) сейчас с выключенным расписанием —
   он для раздела 3, включается, когда задача вернётся в работу.
 - `sitemap.xml` и `robots.txt` лежат в корне. На GitHub Pages robots.txt проекта

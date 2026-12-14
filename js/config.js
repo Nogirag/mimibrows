@@ -29,17 +29,6 @@ window.MIMI = (function () {
 
     metrikaId: 55917889,
 
-    sheets: {
-      // Public CSV export of the studio price sheet (gviz reader, with /export fallback).
-      csvUrl: 'https://docs.google.com/spreadsheets/d/1IeCulmyXqypPegA_JGJWTjh4QUdw-iMUjDdI_6wAMSk/gviz/tq?tqx=out:csv',
-      // Published HTML (webserver) URL — alternative reader, parses <td> cells.
-      htmlUrl: '',
-      configUrl: base + 'config/prices.json',
-      fallbackUrl: base + 'data/prices-fallback.json',
-            // Цены берутся из Google Таблицы. Кэш хранится сутки; ?prices=refresh принудительно обновляет.
-      refreshHours: 24
-    },
-
     // Studio photos, no Instagram needed: files in assets/img/gallery/ + this list.
     gallery: {
       url: base + 'data/gallery.json',
