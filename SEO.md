@@ -141,9 +141,10 @@
 
 ## Куда добавлять новые ключи
 
-- **Футер-блоки ключей** — `js/config.js`, объект `seo` (по ключу на страницу:
-  `index`, `uslugi`, `raboty`, `o-studii`, `kontakty`). В HTML только
-  `<... data-bind="seo.*">`.
+- **H1 и футер-блоки ключей** — `js/config.js`, объекты `h1` и `seo` (по ключу
+  на страницу: `index`, `uslugi`, `raboty`, `o-studii`, `kontakty`, а также
+  `zapis`, `privacy`, `usloviya`, `oferta` для H1). В HTML только
+  `data-bind="h1.*"` / `data-bind="seo.*"`.
 - **Услуги** — лид, CTA и футер-блок вне блока `YCLIENTS_SERVICES_*` (между
   маркерами контент перезаписывает `sync-yclients.yml`).
 - **Остальные страницы** — лиды, карточки и FAQ: естественные формулировки
