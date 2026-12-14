@@ -132,15 +132,6 @@
     if (ig && window.MIMI && window.MIMI.instagram) {
       ig.href = 'https://www.instagram.com/' + window.MIMI.instagram + '/';
     }
-
-    var burger = document.querySelector('.home-header .burger');
-    if (burger) {
-      var burgerIcon = burger.querySelector('ion-icon');
-      burger.addEventListener('click', function () {
-        var open = burger.getAttribute('aria-expanded') === 'true';
-        if (burgerIcon) burgerIcon.setAttribute('name', open ? 'close-outline' : 'menu-outline');
-      });
-    }
   })();
 </script>
 <script src="https://w232011.yclients.ru/widgetJS" charset="UTF-8"></script>

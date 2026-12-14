@@ -24,9 +24,34 @@
   var burger = document.querySelector('.burger');
   var nav = document.querySelector('.nav');
   if (burger && nav) {
-    burger.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var burgerIcon = burger.querySelector('ion-icon');
+    function setNavOpen(open) {
+      nav.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (burgerIcon) burgerIcon.setAttribute('name', open ? 'close-outline' : 'menu-outline');
+    }
+
+    burger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setNavOpen(!nav.classList.contains('open'));
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setNavOpen(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (nav.contains(e.target) || burger.contains(e.target)) return;
+      setNavOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setNavOpen(false);
+        burger.focus();
+      }
     });
   }
 
