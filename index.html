@@ -42,9 +42,11 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://w232011.yclients.ru" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-bg.jpg">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+<script nomodule defer src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
 </head>
 <body class="home">
 <script src="js/config.js"></script>
@@ -57,7 +59,7 @@
   <header class="home-header">
     <div class="home-header-inner">
       <a class="home-logo" href="index.html" aria-label="MiMi brows — на главную">
-        <img src="assets/img/logo.png" alt="MiMi brows" width="960" height="320">
+        <img src="assets/img/logo.png" alt="MiMi brows" width="960" height="320" fetchpriority="high" decoding="async">
       </a>
 
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="homeNav">
@@ -145,7 +147,7 @@
     }
   })();
 </script>
-<script src="https://w232011.yclients.ru/widgetJS" charset="UTF-8"></script>
+<script defer src="https://w232011.yclients.ru/widgetJS" charset="UTF-8"></script>
   <script src="js/consent.js"></script>
 </body>
 </html>
