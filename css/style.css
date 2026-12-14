@@ -395,8 +395,8 @@ table.price-table tbody tr:hover { background: #faf5f0; }
   .nav .nav-socials {
     display: flex;
     align-items: center;
-    gap: .65rem;
-    padding: .85rem 0 .2rem;
+    gap: 1rem;
+    padding: .95rem 0 .3rem;
     margin-top: .25rem;
     border-top: 1px solid var(--line);
     width: 100%;
@@ -866,8 +866,8 @@ body.home {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .75rem;
-    padding: .75rem .5rem .35rem;
+    gap: 1rem;
+    padding: .9rem .5rem .4rem;
     margin-top: .25rem;
     border-top: 1px solid rgba(255, 255, 255, .1);
     width: 100%;
